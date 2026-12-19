@@ -1,0 +1,10 @@
+APP CONDUCTOR NORIEGA — v5.6.11
+
+CAMBIOS
+1. Comprobación de actualizaciones limitada a una vez cada 24 horas. La primera apertura tras instalar esta versión realiza una comprobación inmediata. Si hay una actualización esperando, se muestra el aviso existente para que el usuario decida cuándo activarla.
+2. En el detalle de jornada, el botón de edición «Cancelar» pasa a llamarse «Descartar cambios». El botón de salida inferior pasa a llamarse «Volver al historial».
+3. Se refuerza el ocultado de la fila de acciones que no corresponde al modo de lectura o edición, para evitar que se muestren botones duplicados.
+4. Versión y caché de Service Worker actualizadas a 5.6.11 / v45.
+
+NOTA
+La comprobación diaria se controla mediante almacenamiento local del navegador. Los datos funcionales de la aplicación no se borran ni se reinician.

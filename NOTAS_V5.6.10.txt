@@ -1,0 +1,12 @@
+APP CONDUCTOR NORIEGA — v5.6.10
+
+NOVEDADES
+- Actualización PWA desde la propia aplicación: detecta versiones nuevas al abrir y al volver a primer plano.
+- Muestra «Nueva versión disponible» y permite aplicar la actualización con «Actualizar ahora».
+- La nueva versión se prepara en segundo plano y espera a la confirmación del usuario antes de activarse.
+- La actualización sustituye los recursos de la aplicación; no borra los datos locales ni las copias de seguridad.
+- El Service Worker conserva otras cachés del mismo dominio y elimina únicamente las cachés antiguas de esta aplicación.
+- Optimización de iconos PNG y reducción del SVG para evitar duplicar una imagen PNG enorme dentro del archivo SVG.
+
+IMPORTANTE
+Después de publicar esta versión en GitHub Pages, abre la aplicación instalada y espera a que aparezca el aviso de actualización. Pulsa «Actualizar ahora». En iOS, si la app llevaba mucho tiempo cerrada, puede ser necesario abrirla con conexión para que compruebe la nueva versión.

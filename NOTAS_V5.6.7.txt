@@ -1,0 +1,7 @@
+V5.6.7 — Compensaciones de descanso semanal
+- En cada semana (lunes a domingo, según el inicio del descanso) solo el descanso más largo cuenta como descanso semanal. Los demás descansos automáticos de esa semana se marcan como "Descanso adicional (sin compensación)" y no generan deuda.
+- Los descansos adicionales tampoco reinician el contador de descansos diarios reducidos ni el "fin del último descanso semanal".
+- Los descansos introducidos manualmente siempre cuentan como semanales.
+- Cualquier descanso de 45 h o más sigue aportando su exceso sobre 45 h para saldar compensaciones pendientes (enteras, sin partir).
+- Desaparecen los avisos falsos de compensación (p. ej. "16:29 h vencida") causados por descansos extra de 24–45 h en semanas que ya tenían un descanso semanal normal.
+- Referencia orientativa basada en el art. 8.6 del Reglamento (CE) 561/2006; no sustituye al tacógrafo ni al criterio de la empresa.

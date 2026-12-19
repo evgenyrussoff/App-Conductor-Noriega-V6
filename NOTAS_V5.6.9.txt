@@ -1,0 +1,7 @@
+APP CONDUCTOR NORIEGA v5.6.9
+
+Cambios:
+1. Historial de jornadas: el detalle abre en modo protegido. El botón «Modificar» habilita los campos editables; «Guardar cambios» valida y guarda, y «Cancelar» descarta. Los kilómetros diarios, duración, velocidad media y pausas se recalculan cuando corresponde.
+2. Incentivos: valores predeterminados de Navidad y Fin de Año ajustados a 300 €. Los importes personalizados que ya estuvieran guardados por el usuario se conservan.
+3. Cierre del mes: el botón de correo ahora indica «Enviar por e-mail».
+4. Versión y caché PWA actualizadas a 5.6.9.

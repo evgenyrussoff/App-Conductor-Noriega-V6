@@ -1,0 +1,11 @@
+APP CONDUCTOR NORIEGA — v5.6.8
+CAMBIO DE ICONO
+
+- Sustituido el icono anterior por la imagen verde 3D proporcionada por el usuario.
+- Generados icon-192.png e icon-512.png en formato cuadrado y alta calidad.
+- Actualizado icon.svg para el favicon/navegadores.
+- Los manifiestos PWA apuntan a los PNG actualizados y usan purpose "any" para evitar recortes maskable del símbolo.
+- El icono de inicio de iPhone (apple-touch-icon) sigue apuntando a icon-192.png.
+- Actualizada la versión a 5.6.8 y renovada la caché del service worker a v42.
+
+Nota: En iPhone, si el icono antiguo permanece en la pantalla de inicio, puede ser necesario eliminar el acceso directo anterior y volver a añadir la aplicación desde Safari para que iOS recoja el nuevo apple-touch-icon.

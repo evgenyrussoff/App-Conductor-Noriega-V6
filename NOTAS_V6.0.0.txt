@@ -1,0 +1,36 @@
+APP CONDUCTOR NORIEGA — V6.0.0
+
+BASE
+- Partida de APP_Conductor_Noriega_v5_6_11.zip.
+- Se conserva la estructura funcional, almacenamiento local, historial, jornadas, repostajes, estadísticas, cierres salariales, tacógrafo, documentos, copias de seguridad y actualización PWA.
+
+IDENTIDAD VISUAL
+- Nuevo sistema de diseño global en v6-design.css con paleta Noriega, superficies, bordes, sombras, botones, jerarquía tipográfica y espaciado coherentes.
+- Revisión visual de tarjetas y formularios en modo oscuro y claro.
+- Fondo fotográfico de camión mantenido en Inicio con mayor control del contraste.
+- Unificación de estados visuales normal, informativo, atención y crítico.
+- Ajustes de foco visible, interacción táctil y movimiento reducido.
+- Indicadores del tacógrafo conservan sus cálculos; solo se unifica el lenguaje visual de sus estados.
+
+INTERACCIÓN Y SONIDO
+- Añadida preferencia local de sonidos: desactivados, básicos, sonidos y alertas.
+- Tonos sintetizados breves para confirmaciones y, en el nivel completo, avisos/estados críticos detectados en mensajes.
+- El sonido está desactivado por defecto y no se usa para navegación.
+
+PWA
+- Versión 6.0.0.
+- Caché Service Worker v46.
+- Nuevo archivo v6-design.css incluido en precaché.
+- Actualizado el color de tema de los manifiestos.
+
+PRUEBAS RECOMENDADAS
+1. Abrir la app y comprobar que la versión indica v6.0.0.
+2. Revisar Inicio, Jornadas, Historial, detalle, Estadísticas, Tacógrafo, Cierre del mes y Ajustes.
+3. Alternar modo claro/oscuro y comprobar legibilidad.
+4. Probar los tres niveles de sonido; por defecto deben estar apagados.
+5. Crear y editar una jornada, registrar un repostaje, generar informe y probar copia/ restauración con una copia de seguridad reciente.
+6. Confirmar que los datos anteriores siguen presentes tras actualizar la PWA.
+
+IMPORTANTE
+- Los sonidos se generan mediante Web Audio y pueden depender de las políticas de audio del navegador/iOS. El usuario debe activarlos expresamente desde Ajustes.
+- La versión conserva la lógica de negocio anterior; esta entrega es una primera versión de prueba del rediseño, pendiente de validación real en el iPhone.
