@@ -1,6 +1,6 @@
-const CACHE = "truck-work-log-v46-v6-0-0";
+const CACHE = "truck-work-log-v47-v5-7-1";
 const ASSETS = [
-  "./", "./index.html", "./style.css", "./enhance.css", "./contrast.css", "./v6-design.css",
+  "./", "./index.html", "./style.css", "./enhance.css", "./contrast.css",
   "./app.js", "./enhance.js", "./payroll.js", "./i18n.js", "./config.js",
   "./manifest.json", "./manifest-es.json", "./manifest-pt.json", "./manifest-ro.json",
   "./manifest-en.json", "./manifest-fr.json", "./manifest-it.json", "./manifest-de.json",

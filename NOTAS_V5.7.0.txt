@@ -1,0 +1,20 @@
+APP CONDUCTOR NORIEGA — VERSIÓN 5.7.0
+
+CAMBIOS
+
+1. Incentivo automático de fin de semana
+- Si hay jornadas registradas tanto el sábado como el domingo, el informe muestra “Fin de semana fuera” con las fechas.
+- Si solo se trabaja el sábado, muestra “Sábado fuera” únicamente cuando el descanso desde el final de la última jornada del sábado hasta el inicio de la siguiente jornada es de al menos 45 horas.
+- Si solo se trabaja el domingo, muestra “Domingo fuera” únicamente cuando el descanso desde el final de la jornada anterior hasta el inicio de la primera jornada del domingo es de al menos 45 horas.
+- Para calcular los descansos se revisan también jornadas anteriores o posteriores al periodo salarial. Si todavía no hay una jornada siguiente registrada para un sábado aislado, se utiliza el tiempo transcurrido hasta el momento actual.
+- El incentivo sigue siendo un único importe por pareja de fin de semana; no se duplica por trabajar ambos días.
+- La selección manual de fines de semana se mantiene.
+
+2. Envío por e-mail
+- El botón del informe mensual mantiene el icono de sobre y muestra explícitamente “Enviar por e-mail”.
+
+3. Versión y caché
+- APP_VERSION 5.7.0.
+- Caché del Service Worker: truck-work-log-v46-v5-7-0.
+
+Se conservan los datos locales y el sistema de actualización automática de la versión anterior.

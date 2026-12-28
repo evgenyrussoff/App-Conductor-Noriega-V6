@@ -3,8 +3,8 @@
   "short_name": "Aplicație pentru Șofer",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#101B19",
-  "theme_color": "#101B19",
+  "background_color": "#071b15",
+  "theme_color": "#071b15",
   "orientation": "portrait",
   "lang": "ro",
   "icons": [

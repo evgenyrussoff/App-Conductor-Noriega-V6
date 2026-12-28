@@ -1,9 +1,3 @@
-APP CONDUCTOR NORIEGA — V6.0.0
-
-Versión de prueba con sistema visual global renovado, ajustes de contraste, tarjetas y botones unificados, estados de alerta coherentes y sonidos opcionales configurables.
-
-Consulta NOTAS_V6.0.0.txt para el detalle de cambios y pruebas recomendadas.
-
 APP CONDUCTOR NORIEGA V5.6.7\n=============================\n\nConsulta NOTAS_V5.6.7.txt para los cambios de esta versión.\n\nAPP CONDUCTOR NORIEGA V5.6.0
 =============================
 

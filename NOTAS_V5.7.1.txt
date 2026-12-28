@@ -1,0 +1,16 @@
+APP CONDUCTOR NORIEGA — VERSIÓN 5.7.1
+
+CAMBIOS
+
+1. Informe mensual: detalle correcto de los días trabajados en fin de semana.
+   - Sábado y domingo trabajados: “Fin de semana fuera” con ambas fechas.
+   - Solo sábado: “Sábado fuera” con la fecha del sábado.
+   - Solo domingo: “Domingo fuera” con la fecha del domingo.
+
+2. Se conserva el reconocimiento y el importe del incentivo de fin de semana tal como funcionaba antes de la corrección. No se exige descanso de 45 horas ni una jornada anterior registrada para reconocer un sábado o domingo trabajado.
+
+3. No se modifican las reglas económicas ni el importe del incentivo. El cambio afecta a la detección descriptiva y al texto del informe.
+
+VERSIÓN
+- APP_VERSION 5.7.1.
+- Caché del Service Worker: truck-work-log-v47-v5-7-1.
