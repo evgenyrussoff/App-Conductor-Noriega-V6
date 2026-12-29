@@ -25,7 +25,7 @@
         <div class="brand-block">
           <div class="brand">
             <img src="icon-192.png" alt="" class="brand-icon">
-            <div class="brand-copy"><div class="brand-heading-row"><div class="brand-title">APP Conductor Noriega</div><span id="appVersion" class="app-version">v5.6.8</span></div><div class="brand-sub">Jornadas · Repostajes · Estadísticas</div></div>
+            <div class="brand-copy"><div class="brand-heading-row"><div class="brand-title">APP Conductor Noriega</div><span id="appVersion" class="app-version">v5.7.2</span></div><div class="brand-sub">Jornadas · Repostajes · Estadísticas</div></div>
           </div>
           <div class="sync-pill" id="syncStatus">📱 Datos se guardan en éste dispositivo</div>
         </div>
@@ -318,6 +318,12 @@
       <button id="themeToggleBtn" class="settings-card settings-navigation theme-toggle" type="button"><span>🌗</span><strong>Apariencia · Modo claro</strong><span class="settings-chevron">›</span></button>
       <button id="nightAutoBtn" class="settings-card settings-navigation theme-toggle" type="button"><span>🌙</span><strong>Modo noche automático (19:30–07:00) · Activado</strong><span class="settings-chevron">›</span></button>
       <button id="openPayrollSettingsBtn" class="settings-card settings-navigation" type="button"><span>💶</span><strong>Salario e incentivos</strong><span class="settings-chevron">›</span></button>
+      <div class="settings-card update-settings">
+        <h2>Actualizaciones</h2>
+        <p class="note">Versión instalada: <strong>v5.7.2</strong>. Comprueba manualmente si hay una versión más reciente disponible en GitHub.</p>
+        <button id="manualUpdateCheckBtn" class="secondary-action wide" type="button">🔄 Comprobar actualizaciones</button>
+        <p id="manualUpdateStatus" class="note" role="status" aria-live="polite">La comprobación automática se realiza al abrir la aplicación, como máximo una vez cada 24 horas.</p>
+      </div>
       <div class="settings-card backup-settings">
         <h2>Copias de seguridad</h2>
         <p>Las copias incluyen el histórico completo de jornadas, repostajes, documentos y Control Tacógrafo.</p>
@@ -446,6 +452,51 @@
         try { localStorage.setItem(UPDATE_CHECK_KEY, String(now)); } catch (_) {}
         registration.update().catch(() => {});
       };
+
+      const manualCheckButton = document.getElementById("manualUpdateCheckBtn");
+      const manualCheckStatus = document.getElementById("manualUpdateStatus");
+      if (manualCheckButton) manualCheckButton.addEventListener("click", async () => {
+        if (!appRegistration) {
+          if (manualCheckStatus) manualCheckStatus.textContent = "El servicio de actualización todavía no está disponible. Comprueba tu conexión e inténtalo de nuevo.";
+          return;
+        }
+        manualCheckButton.disabled = true;
+        manualCheckButton.textContent = "⏳ Comprobando…";
+        if (manualCheckStatus) manualCheckStatus.textContent = "Conectando con GitHub para comprobar la versión…";
+        try {
+          try { localStorage.setItem(UPDATE_CHECK_KEY, String(Date.now())); } catch (_) {}
+          await appRegistration.update();
+          let installing = appRegistration.installing;
+          if (appRegistration.waiting) {
+            showUpdateNotice();
+            if (manualCheckStatus) manualCheckStatus.textContent = "Hay una nueva versión disponible. Pulsa «Actualizar ahora» cuando aparezca el aviso.";
+            return;
+          }
+          if (installing) {
+            if (manualCheckStatus) manualCheckStatus.textContent = "Se ha encontrado una versión nueva. Descargando actualización…";
+            await new Promise(resolve => {
+              if (["installed", "redundant"].includes(installing.state)) return resolve();
+              const finish = () => { if (["installed", "redundant"].includes(installing.state)) { installing.removeEventListener("statechange", finish); resolve(); } };
+              installing.addEventListener("statechange", finish);
+              setTimeout(resolve, 30000);
+            });
+          }
+          if (appRegistration.waiting) {
+            showUpdateNotice();
+            if (manualCheckStatus) manualCheckStatus.textContent = "Nueva versión descargada y lista. Pulsa «Actualizar ahora» para instalarla.";
+          } else if (installing && installing.state === "redundant") {
+            if (manualCheckStatus) manualCheckStatus.textContent = "No se pudo completar la descarga. Comprueba tu conexión e inténtalo de nuevo.";
+          } else if (manualCheckStatus) {
+            manualCheckStatus.textContent = "La aplicación ya está actualizada. No hay ninguna versión nueva en GitHub.";
+          }
+        } catch (error) {
+          console.warn("Error al comprobar actualizaciones manualmente:", error);
+          if (manualCheckStatus) manualCheckStatus.textContent = "No se pudo comprobar la actualización. Revisa la conexión a Internet e inténtalo de nuevo.";
+        } finally {
+          manualCheckButton.disabled = false;
+          manualCheckButton.textContent = "🔄 Comprobar actualizaciones";
+        }
+      });
 
       navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
         .then(registration => {

@@ -1,0 +1,16 @@
+APP CONDUCTOR NORIEGA — v5.7.2
+
+CAMBIO PRINCIPAL
+- Se añade en Ajustes una sección «Actualizaciones» con el botón «Comprobar actualizaciones».
+- La comprobación manual fuerza una consulta del Service Worker publicado en GitHub Pages, sin esperar al intervalo automático de 24 horas.
+- Si hay una nueva versión, se informa y se reutiliza el aviso existente «Nueva versión disponible» / «Actualizar ahora». La instalación sigue requiriendo la acción del usuario.
+- Si no hay novedades, se muestra «La aplicación ya está actualizada». Si no hay conexión o falla la consulta, se informa del problema.
+
+SE MANTIENE
+- Comprobación automática al abrir la aplicación, como máximo una vez cada 24 horas.
+- Aviso de nueva versión y botón de instalación ya existentes.
+- Los datos locales y las copias de seguridad no se modifican.
+
+VERSIÓN
+- config.js: 5.7.2
+- Service Worker cache: truck-work-log-v48-v5-7-2
